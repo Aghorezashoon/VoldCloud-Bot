@@ -1,0 +1,13 @@
+[Unit]
+Description=VoldCloud Bot One-Shot Cron Dispatcher
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/voldcloud-bot/cronbot
+ExecStart=/usr/bin/php /var/www/voldcloud-bot/cronbot/run.php
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=voldcloud-cron

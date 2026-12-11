@@ -1,0 +1,39 @@
+# Secrets & Environment Files (NEVER commit!)
+.env
+.env.*
+!.env.example
+/config.php
+/shared/config.php
+/ubuntu/config.php
+/wordpress-hosting/config.php
+
+# Logs, Backups, Locks & Runtime State
+*.log
+error_log
+*.sql
+*.sql.gz
+*.bak
+*.zip
+*.tar.gz
+.run.lock
+install.lock
+storage/logs/*
+!storage/logs/.gitkeep
+storage/updates/*
+!storage/updates/.gitkeep
+storage/cron_status.json
+storage/install.lock
+shared/storage/logs/*
+!shared/storage/logs/.gitkeep
+shared/storage/updates/*
+!shared/storage/updates/.gitkeep
+shared/storage/cron_status.json
+shared/storage/install.lock
+shared/cronbot/.run.lock
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

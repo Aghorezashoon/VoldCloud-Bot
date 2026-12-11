@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /landing.php
+Allow: /app/
+Disallow: /api/
+Disallow: /panel/
+Disallow: /admin.php
+Disallow: /config.php
+Disallow: /cronbot/
+
+Sitemap: https://example.com/sitemap.xml

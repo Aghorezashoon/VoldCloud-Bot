@@ -1,0 +1,46 @@
+# ==============================================================================
+# VoldCloud Bot — Hardened Apache .htaccess (Shared Hosting & VPS Compatible)
+# ==============================================================================
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to hidden files/directories (.env, .git, .htaccess)
+    RewriteRule (^|/)\. - [F,L]
+
+    # Block direct web access to internal directories
+    RewriteRule ^(storage|db|vendor|tests)(/|$) - [F,L]
+
+    # Allow existing files and directories
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+</IfModule>
+
+# Block direct HTTP access to sensitive configuration, backup, and log files
+<FilesMatch "^(\.env(\..+)?|config(\.sample)?\.php|composer\.(json|lock)|error_log|install\.lock|.*\.log(\.[0-9]+)?|.*\.sql(\.gz)?|.*\.zip|.*\.sh|.*\.bak|.*\.txt)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Explicitly allow public SEO files
+<FilesMatch "^(robots\.txt|sitemap\.xml|favicon\.svg)$">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Allow from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
