@@ -33,4 +33,7 @@ return [
     'reseller_provider',
     'support_messages',
     'web_login_codes',
+    'panel_finance_settings',
+    'panel_expenses',
+    'panel_expense_logs',
 ];

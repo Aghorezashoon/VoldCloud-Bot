@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/inc/config.php';
 require_once __DIR__ . '/inc/icons.php';
+require_once __DIR__ . '/inc/finance.php';
 require_auth();
 
 $totalUsers = 0;
@@ -98,6 +99,19 @@ try {
 } catch (Exception $e) {
 }
 
+$dashFinanceReport = null;
+try {
+    $finRangeMap = [
+        'today'   => 'daily',
+        'week'    => 'weekly',
+        'month'   => 'monthly',
+        'quarter' => 'since_start',
+        'year'    => 'since_start',
+    ];
+    $dashFinanceReport = finance_compute_report($pdo, $finRangeMap[$chartRange] ?? 'since_start');
+} catch (Throwable $e) {
+}
+
 $pageTitle = $textbotlang['panel']['dashboardTitle'];
 $activeNav = 'dashboard';
 $showPageHead = false;
@@ -156,6 +170,30 @@ include __DIR__ . '/inc/layout_head.php';
         </div>
     <?php endforeach; ?>
 </div>
+
+<?php if ($dashFinanceReport && !empty($dashFinanceReport['chart_data'])): ?>
+<div class="card fade-up" style="margin-bottom:18px;">
+    <div class="card-head" style="flex-wrap:wrap;gap:10px;">
+        <div>
+            <div class="card-title">📊 درآمد، هزینه و سود خالص به تفکیک پنل‌ها</div>
+            <div class="card-subtitle">
+                درآمد کل: <b style="color:var(--ok);"><?= number_format($dashFinanceReport['totals']['total_revenue']) ?></b> تومان |
+                هزینه‌ها: <b style="color:var(--no);"><?= number_format($dashFinanceReport['totals']['total_expenses']) ?></b> تومان |
+                سود خالص: <b style="color:<?= $dashFinanceReport['totals']['net_profit'] >= 0 ? 'var(--ok)' : 'var(--no)' ?>;"><?= ($dashFinanceReport['totals']['net_profit'] < 0 ? '-' : '') . number_format(abs($dashFinanceReport['totals']['net_profit'])) ?></b> تومان
+            </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span style="font-size:.76rem;color:var(--t2);"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#22C55E;margin-left:4px;"></i>درآمد</span>
+            <span style="font-size:.76rem;color:var(--t2);"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#F43F5E;margin-left:4px;"></i>هزینه</span>
+            <span style="font-size:.76rem;color:var(--t2);"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#8B5CF6;margin-left:4px;"></i>سود خالص</span>
+            <a href="finance.php" class="btn-link" style="font-size:.78rem;">داشبورد مالی کامل ←</a>
+        </div>
+    </div>
+    <div class="panel-finance-chart"
+         data-panels="<?= htmlspecialchars(json_encode($dashFinanceReport['chart_data'], JSON_UNESCAPED_UNICODE), ENT_QUOTES) ?>"
+         data-link-base="finance.php?panel_id="></div>
+</div>
+<?php endif; ?>
 
 <div class="two-col">
     <div class="card fade-up d1">
@@ -284,5 +322,6 @@ include __DIR__ . '/inc/layout_head.php';
 </div>
 
 <script src="js/dashboard.js"></script>
+<script src="js/finance-chart.js"></script>
 
 <?php include __DIR__ . '/inc/layout_foot.php'; ?>

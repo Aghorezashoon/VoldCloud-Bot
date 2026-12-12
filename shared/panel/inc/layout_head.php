@@ -132,6 +132,11 @@ $initials = mb_strtoupper(mb_substr($currentUser, 0, 1, 'UTF-8'), 'UTF-8');
             <span class="nav-icon"><?= icon('server') ?></span><span
               class="nav-label">دسترسی پنل‌ها</span>
           </a>
+          <a href="finance.php" class="nav-item <?= $activeNav === 'finance' ? 'active' : '' ?>"
+            title="مدیریت مالی و سود و زیان پنل‌ها">
+            <span class="nav-icon"><?= icon('card') ?></span><span
+              class="nav-label">مدیریت مالی پنل‌ها</span>
+          </a>
           <a href="product.php" class="nav-item <?= $activeNav === 'product' ? 'active' : '' ?>"
             title="<?= $textbotlang['panel']['layoutPageTitleProduct'] ?>">
             <span class="nav-icon"><?= icon('package') ?></span><span
